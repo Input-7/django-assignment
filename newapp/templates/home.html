@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header>
+<h1>Smile Vin</h1>
+<nav>
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'services' %}">Services</a>
+</nav>
+</header>
+
+
+<section class="hero">
+<h2>Welcome to My Portfolio</h2>
+<p>Placeholder text for introduction and professional summary. Add full introduction here.</p>
+</section>
+
+<section class="note-section">
+<!-- Common Commands -->
+<p><strong>Common Commands you must know:</strong></p>
+<p>django-admin startproject projectname . — when creating a project directory</p>
+<p>python manage.py startapp appname — to create an app</p>
+<p>python manage.py runserver — to open server</p>
+<p>python manage.py makemigrations — migrations are made for every change</p>
+<p>python manage.py migrate — completes migration</p>
+<p>python manage.py createsuperuser — to create admin/superuser</p>
+
+<br>
+
+<!-- Step-by-step starting a project -->
+<p><strong>Step-by-step starting a Django project:</strong></p>
+<p>1. Create a folder and open it with VS Code.</p>
+<p>2. Create a virtual environment using: python -m venv virtualenv_name</p>
+<p>3. Activate the virtual environment: source virtualenv_name/bin/activate</p>
+<p>4. Install Django: pip install django</p>
+<p>5. Create a project: django-admin startproject projectname .</p>
+<p>6. Create an app: python manage.py startapp appname</p>
+<p>7. Run server to confirm Django installation: python manage.py runserver</p>
+
+<br>
+
+<!-- Working on a Django project -->
+<p><strong>Working on a Django project:</strong></p>
+<p>1. Create a folder and open it with VS Code.</p>
+<p>2. Create a virtual environment using: python -m venv virtualenv_name</p>
+<p>3. Activate it: source virtualenv_name/bin/activate</p>
+<p>4. Install Django: pip install django</p>
+<p>5. Create a project: django-admin startproject projectname</p>
+<p>6. Create an app: django-admin startapp appname</p>
+<p>7. Run the server: python manage.py runserver</p>
+</section>
+
+<section class="content">
+<h3>Highlights</h3>
+<p>Placeholder for achievements, skills or recent projects.</p>
+</section>
+
+
+<footer>
+<p>&copy; 2025 Smile Vin. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

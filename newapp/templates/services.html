@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header>
+<h1>My Services</h1>
+<nav>
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'services' %}">Services</a>
+</nav>
+</header>
+
+
+<section class="content">
+<h2>What I Offer</h2>
+<ul>
+<li>Placeholder service 1 — description goes here</li>
+<li>Placeholder service 2 — description goes here</li>
+<li>Placeholder service 3 — description goes here</li>
+</ul>
+</section>
+
+<section class="note-section">
+<!-- Creating a form -->
+<p><strong>Creating a form in Django:</strong></p>
+<p>1. In templates, create todo_create.html. Add a form:</p>
+<p>&lt;form method=\"post\"&gt;<br>
+&nbsp;&nbsp;{% csrf_token %}<br>
+&nbsp;&nbsp;{{ form.as_p }}<br>
+&nbsp;&nbsp;&lt;button type=\"submit\"&gt;Save&lt;/button&gt;<br>
+&lt;/form&gt;</p>
+
+<br>
+
+<!-- Form Views -->
+<p>2. In views.py add:</p>
+<p>from django.shortcuts import render, redirect<br>
+from .models import Todo<br>
+from .forms import TodoForm</p>
+
+<p>def home(request):<br>
+&nbsp;&nbsp;todo = Todo.objects.all()<br>
+&nbsp;&nbsp;return render(request, 'home.html', {'todo': todo})</p>
+
+<p>def create_list(request):<br>
+&nbsp;&nbsp;if request.method == 'POST':<br>
+&nbsp;&nbsp;&nbsp;&nbsp;form = TodoForm(request.POST)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if form.is_valid():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;form.save()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return redirect('home')<br>
+&nbsp;&nbsp;else:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;form = TodoForm()<br>
+&nbsp;&nbsp;return render(request, 'todo_create.html', {'form': form})</p>
+
+<br>
+
+<!-- Form class -->
+<p><strong>3. In forms.py add:</strong></p>
+<p>from django import forms<br>
+from .models import Todo</p>
+<p>class TodoForm(forms.ModelForm):<br>
+&nbsp;&nbsp;class Meta:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model = Todo<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fields = ['title', 'description', 'completed']</p>
+
+<br>
+
+<!-- Add URL -->
+<p><strong>4. In app’s urls.py add:</strong></p>
+<p>path('create/', views.create_list, name='create_list')</p>
+</section>
+
+<footer>
+<p>&copy; 2025 Smile Vin. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
+
+
+
+

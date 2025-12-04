@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header>
+<h1>About Me</h1>
+<nav>
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'services' %}">Services</a>
+</nav>
+</header>
+
+
+<section class="content">
+<h2>Who I Am</h2>
+<p>Placeholder for your personal background, interests, goals, and professional journey.</p>
+
+
+<section class="note-section">
+<p>8. In settings.py, go to INSTALLED_APPS and add your app’s name.</p>
+<p>9. In TEMPLATES, add this to DIRS: (BASE_DIR / 'templates')</p>
+<p>10. Create a templates folder with a home.html file and add your HTML code.</p>
+
+<br>
+
+<!-- Views -->
+<p><strong>Views setup:</strong></p>
+<p>11. In views.py, add:</p>
+<p>from django.shortcuts import render<br>
+def home(request):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return render(request, 'home.html')</p>
+
+<br>
+
+<!-- App URLs -->
+<p><strong>App URLs:</strong></p>
+<p>12. Inside your app, create urls.py and add:</p>
+<p>from django.urls import path<br>
+from . import views<br>
+urlpatterns = [ path('', views.home, name='home') ]</p>
+<p>Explanation: path() connects the URL to the view so users can load the page.</p>
+
+<br>
+
+<!-- Project URLs -->
+<p><strong>Project URLs:</strong></p>
+<p>13. In project urls.py add:</p>
+<p>from django.contrib import admin<br>
+from django.urls import path, include<br>
+urlpatterns = [<br>
+&nbsp;&nbsp;path('admin/', admin.site.urls),<br>
+&nbsp;&nbsp;path('', include('myapp.urls')),<br>
+]</p>
+
+<br>
+
+<!-- Static files -->
+<p><strong>Static Files:</strong></p>
+<p>14. Create a static folder with subfolders: CSS, JS, Images.</p>
+<p>15. In settings.py add:</p>
+<p>STATIC_URL = 'static/'<br>
+STATIC_ROOT = BASE_DIR / 'staticfiles'<br>
+STATICFILES_DIRS = [ BASE_DIR / 'static' ]</p>
+<p>16. In home.html add at the top: {% load static %}</p>
+<p>Link CSS like this: &lt;link rel=\"stylesheet\" href=\"{% static 'CSS/home.css' %}\"&gt;</p>
+<p>17. Run: python manage.py collectstatic</p>
+</section>
+
+<h3>My Skills</h3>
+<p>Placeholder for listing skills such as HTML, CSS, JS, Python, troubleshooting, etc.</p>
+</section>
+
+
+<footer>
+<p>&copy; 2025 Smile Vin. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
